@@ -2,11 +2,30 @@
 
 int main(void)
 {
-    int m, n;
-    if (scanf("%d %d", &m, &n) != 2) return 0;
-
+    int M, n, k, h;
     int used[100] = {0};
-    /* TODO: n 個のキーを読み込み、k % m で衝突回数と使用バケット数を集計して出力 */
+    int collisions = 0;
+    int used_count = 0;
+
+    scanf("%d %d", &M, &n);
+
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d", &k);
+        h = k % M;
+
+        if (used[h] == 0)
+        {
+            used[h] = 1;
+            used_count++;
+        }
+        else
+        {
+            collisions++;
+        }
+    }
+
+    printf("collisions=%d used=%d\n", collisions, used_count);
 
     return 0;
 }
